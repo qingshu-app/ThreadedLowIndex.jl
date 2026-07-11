@@ -105,7 +105,8 @@ include(joinpath(PROJECT_ROOT, "examples", "checkpoint.jl"))
 
         for path in (
             "CHANGELOG.md",
-            "README_EN.md",
+            "README.md",
+            "README_ZH.md",
             "docs/API_STABILITY.md",
             "docs/KNOWN_LIMITATIONS.md",
             "docs/LICENSE_STATUS.md",
@@ -123,6 +124,7 @@ include(joinpath(PROJECT_ROOT, "examples", "checkpoint.jl"))
         )
             @test isfile(joinpath(PROJECT_ROOT, path))
         end
+        @test !isfile(joinpath(PROJECT_ROOT, "README_EN.md"))
         @test !isfile(joinpath(PROJECT_ROOT, "docs", "GITHUB_RELEASE.md"))
 
         project_text = read(joinpath(PROJECT_ROOT, "Project.toml"), String)
@@ -144,14 +146,7 @@ include(joinpath(PROJECT_ROOT, "examples", "checkpoint.jl"))
         @test occursin("MIT License", license_status)
         @test occursin("SPDX short identifier `MIT`", license_status)
 
-        readme = read(joinpath(PROJECT_ROOT, "README.md"), String)
-        @test length(collect(eachmatch(r"(?m)^## ", readme))) == 3
-        @test occursin("## 1. 项目目的", readme)
-        @test occursin("## 2. 安装与使用", readme)
-        @test occursin("## 3. AI 开发与正确性警告", readme)
-        @test occursin("本项目完全使用 ChatGPT/Codex 开发", readme)
-
-        english_readme = read(joinpath(PROJECT_ROOT, "README_EN.md"), String)
+        english_readme = read(joinpath(PROJECT_ROOT, "README.md"), String)
         @test length(collect(eachmatch(r"(?m)^## ", english_readme))) == 3
         @test occursin("## 1. Project purpose", english_readme)
         @test occursin("## 2. Installation and use", english_readme)
@@ -164,14 +159,21 @@ include(joinpath(PROJECT_ROOT, "examples", "checkpoint.jl"))
             english_readme,
         )
 
+        chinese_readme = read(joinpath(PROJECT_ROOT, "README_ZH.md"), String)
+        @test length(collect(eachmatch(r"(?m)^## ", chinese_readme))) == 3
+        @test occursin("## 1. 项目目的", chinese_readme)
+        @test occursin("## 2. 安装与使用", chinese_readme)
+        @test occursin("## 3. AI 开发与正确性警告", chinese_readme)
+        @test occursin("本项目完全使用 ChatGPT/Codex 开发", chinese_readme)
+
         for link in (
-            "README_EN.md",
+            "README.md",
             "docs/USAGE_ZH.md",
             "docs/USAGE_EN.md",
-            "README.md",
+            "README_ZH.md",
         )
-            @test occursin("]($link)", readme)
             @test occursin("]($link)", english_readme)
+            @test occursin("]($link)", chinese_readme)
         end
 
         chinese_manual = read(
