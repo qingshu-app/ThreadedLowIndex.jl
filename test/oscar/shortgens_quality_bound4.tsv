@@ -1,0 +1,12 @@
+bound	subgroup_index	gap_position_at_index	julia_position	gap_generator_count	short_generator_count	gap_total_length	short_total_length	gap_max_length	short_max_length	count_not_worse	total_not_worse	max_not_worse	all_not_worse	gap_equals_julia	short_equals_julia	gap_words	short_words	short_seconds
+4	4	1	1	4	4	9	9	3	3	true	true	true	true	true	true	[[2], [3, -1], [4, 1, 4], [4, 2, -4]]	[[1, -3], [-2], [4, -2, -4], [-4, -1, -4]]	1.542433465
+4	4	2	2	4	4	8	8	3	3	true	true	true	true	true	true	[[2], [-3, -3], [4, -1], [3, 1, 4]]	[[1, -4], [-3, -3], [-2], [-4, -1, -3]]	1.4043968
+4	4	3	3	7	4	16	10	3	3	true	true	true	true	true	true	[[-2, -2], [3], [4], [1, 3, -1], [1, 4, -1], [2, 4, -2], [6, 4, -6]]	[[-4], [1, -4, -1], [2, -4, -2], [6, -4, -6]]	0.127016418
+4	4	4	4	6	4	13	12	3	5	true	true	false	false	true	true	[[-2, -2], [3], [4], [1, 3, -1], [1, 4, -1], [2, 4, -6]]	[[-4], [1, -4, -1], [1, -3, -1, -2, -2], [2, 4, -6]]	0.445525276
+4	4	5	5	6	4	13	10	3	3	true	true	true	true	true	true	[[-2, -2], [3], [4], [1, 3, -1], [1, 4, -2], [6, 4, -6]]	[[-4], [6, -4, -6], [2, 2, -3], [1, 4, -2]]	0.162596686
+4	4	6	6	6	4	13	12	3	5	true	true	false	false	true	true	[[-2, -2], [3], [4], [1, 3, -1], [1, 4, -6], [2, 4, -2]]	[[-4], [2, -4, -2], [1, -3, -1, -2, -2], [1, 4, -6]]	0.00438215
+4	4	7	7	4	4	8	8	3	3	true	true	true	true	true	true	[[-2, -2], [3], [4, -1], [2, 4, -6]]	[[-3], [1, -4], [-2, -2], [-2, 4, -6]]	1.788499553
+4	4	8	8	5	4	11	12	3	4	true	false	false	false	true	true	[[-2, -2], [3], [4, -2], [1, 3, -1], [1, 4, -6]]	[[2, 2, -3], [2, -4], [1, -3, -1, -3], [1, 4, -6]]	0.760926465
+4	4	9	9	4	4	8	8	3	3	true	true	true	true	true	true	[[-2, -2], [3], [6, -4], [1, 4, -2]]	[[-2, -2], [-3], [4, -6], [-2, -4, -1]]	0.840088439
+4	4	10	10	4	4	8	10	2	4	true	false	false	false	true	true	[[-2, -2], [3, -1], [-3, -1], [4, -2]]	[[2, -4], [-3, -3], [1, -3], [1, 3, -2, -4]]	0.463064972
+4	4	11	11	4	4	8	8	2	2	true	true	true	true	true	true	[[-2, -2], [-3, -3], [4, -1], [-4, -2]]	[[-4, -2], [-3, -3], [-4, 2], [1, -4]]	0.856718851

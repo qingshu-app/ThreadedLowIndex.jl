@@ -1,0 +1,3 @@
+workload	implementation	sample	seconds	bytes	classes	signature
+purejulia_shortgens_200	old	1	2.284268388	3141059432	139917	588515d95ea5b4f4c354f8014b36a925bd7fbb63f93da7d3705fa20a6b6d75ca
+purejulia_shortgens_200	new	1	1.834987788	2321011528	139917	588515d95ea5b4f4c354f8014b36a925bd7fbb63f93da7d3705fa20a6b6d75ca

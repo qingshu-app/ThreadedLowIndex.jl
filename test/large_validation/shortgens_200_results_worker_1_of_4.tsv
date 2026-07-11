@@ -1,0 +1,2 @@
+id	name	family	max_index	classes	pure_checked	oscar_checked	pure_failures	oscar_failures	conversion_failures	search_seconds	pure_seconds	oscar_seconds	validation_seconds	raw_generators	pure_generators	oscar_generators	raw_word_length	pure_word_length	oscar_word_length
+191	F2_high	free_group	8	39391	39391	39391	0	0	0	1.155708162	0.37390426699999507	78.3535721849999	27.60585590200011	348653	348653	348653	1708282	1708282	1708282

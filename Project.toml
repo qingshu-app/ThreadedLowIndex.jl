@@ -1,0 +1,21 @@
+name = "ThreadedLowIndex"
+uuid = "a3f69c23-f1f6-4f63-a15f-5f7c38896cb8"
+authors = ["ThreadedLowIndex.jl contributors"]
+version = "0.1.0"
+
+[weakdeps]
+Oscar = "f1435218-dba5-11e9-1e4d-f1a5fab5fc13"
+
+[extensions]
+ThreadedLowIndexOscarExt = "Oscar"
+
+[compat]
+julia = "1.10"
+Oscar = "1.7"
+
+[extras]
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Random", "Test"]

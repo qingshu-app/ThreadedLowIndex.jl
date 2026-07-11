@@ -1,0 +1,2 @@
+id	name	family	max_index	classes	pure_checked	oscar_checked	pure_failures	oscar_failures	conversion_failures	search_seconds	pure_seconds	oscar_seconds	validation_seconds	raw_generators	pure_generators	oscar_generators	raw_word_length	pure_word_length	oscar_word_length
+199	surface_genus2_high	surface_group	5	1	1	1	0	0	0	2.803000221	6.8741e-5	0.018063144	78.16417666400001	16	12	12	50	35	77

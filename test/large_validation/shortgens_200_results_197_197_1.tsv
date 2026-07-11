@@ -1,0 +1,2 @@
+id	name	family	max_index	classes	pure_checked	oscar_checked	pure_failures	oscar_failures	conversion_failures	search_seconds	pure_seconds	oscar_seconds	validation_seconds	raw_generators	pure_generators	oscar_generators	raw_word_length	pure_word_length	oscar_word_length
+197	triangle_2_3_7_high	triangle	20	1	1	1	0	0	0	0.013585531	1.1652e-5	0.015779097	0.005018489	2	2	2	2	2	2

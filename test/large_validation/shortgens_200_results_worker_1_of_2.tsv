@@ -1,0 +1,4 @@
+id	name	family	max_index	classes	pure_checked	oscar_checked	pure_failures	oscar_failures	conversion_failures	search_seconds	pure_seconds	oscar_seconds	validation_seconds	raw_generators	pure_generators	oscar_generators	raw_word_length	pure_word_length	oscar_word_length
+1	C12	cyclic	3	2	2	2	0	0	0	3.135e-5	2.7202e-5	0.021355052	0.021668095000000005	2	2	2	4	4	4
+2	C18	cyclic	3	2	2	2	0	0	0	3.1049e-5	1.3755e-5	0.002867362	0.018119403	2	2	2	4	4	4
+3	C24	cyclic	3	2	2	2	0	0	0	3.2451e-5	1.6641e-5	0.002980898	0.00783665	2	2	2	4	4	4

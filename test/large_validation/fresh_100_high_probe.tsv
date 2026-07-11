@@ -1,0 +1,11 @@
+id	name	family	max_index	classes	maximum_observed_index	nodes	seconds
+91	fresh_infinite_cyclic_high	infinite_cyclic	30	30	30	60	0.001302853
+92	fresh_free_abelian_rank2_high	free_abelian_rank2	24	491	24	3476	0.006029148
+93	fresh_free_abelian_rank3_high	free_abelian_rank3	15	2310	15	21585	0.017456269
+94	fresh_klein_bottle_high	klein_bottle	24	158	24	2897	0.008727504
+95	fresh_BS_1_2_high	baumslag_solitar	18	39	18	15546	0.003070823
+96	fresh_BS_1_3_high	baumslag_solitar	15	49	15	106967	0.021000946
+97	fresh_torus_knot_2_3_high	torus_knot	20	16472	20	992971	1.296804689
+98	fresh_torus_knot_2_5_high	torus_knot	15	15066	15	13476942	2.238234616
+99	fresh_Z_times_C6_high	cyclic_by_infinite	30	120	30	1536	0.003011312
+100	fresh_rank2_inversion_mapping_torus_high	abelian_mapping_torus	15	528	15	22056	0.012321531

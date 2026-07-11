@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  layering-and-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v2
+      - name: Instantiate core project
+        run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
+      - name: Check package layering
+        run: julia --project=. scripts/check_layering.jl
+      - name: Run deterministic examples
+        run: |
+          julia --project=. examples/basic.jl
+          julia --project=. examples/constraints.jl
+          julia --project=. examples/checkpoint.jl
+      - name: Smoke benchmark harness
+        run: julia --project=. -t 2 benchmark/release_baseline.jl 5 1 2
+
+  core:
+    name: Core Julia ${{ matrix.julia-version }} / ${{ matrix.threads }} threads
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        julia-version: ['1.10', '1']
+        threads: [1, 2, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.julia-version }}
+      - uses: julia-actions/cache@v2
+      - name: Core-only tests
+        run: julia --project=. -t ${{ matrix.threads }} -e 'using Pkg; Pkg.test()'
+
+  oscar:
+    name: Oscar 1.7 integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v2
+      - name: Test optional Oscar extension in an isolated environment
+        run: >-
+          julia --startup-file=no -e '
+          using Pkg;
+          Pkg.activate(; temp=true);
+          Pkg.develop(path=pwd());
+          Pkg.add(PackageSpec(name="Oscar", version="1.7"));
+          using ThreadedLowIndex, Oscar;
+          include(joinpath(pwd(), "test", "oscar", "runtests.jl"));
+          include(joinpath(pwd(), "test", "readme_smoke.jl"));'
+
+  gap-oracle:
+    name: GAP public-oracle slow job
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v2
+      - name: Install GAP public runtime
+        run: sudo apt-get update && sudo apt-get install --yes gap
+      - name: Instantiate core project
+        run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
+      - name: Fixed basic GAP oracle
+        run: julia --project=. -t 1 test/gap_oracle/test_gap_oracle_basic.jl
+      - name: Fixed constrained GAP oracle
+        run: julia --project=. -t 4 test/gap_oracle/test_gap_oracle_constraints.jl
+      - name: Fixed-seed randomized GAP triple oracle
+        run: julia --project=. -t 1 test/gap_oracle/test_gap_oracle_randomized.jl
