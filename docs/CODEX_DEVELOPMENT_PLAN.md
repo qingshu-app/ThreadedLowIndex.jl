@@ -478,7 +478,7 @@ inverse_word(word::AbstractVector{<:Integer})::Word
 free_reduce(word::AbstractVector{<:Integer})::Word
 multiply_words(left, right)::Word
 validate_word(word, ngens)::Nothing
-word_to_string(word, names)::String
+word_to_string(word, names; compact=true)::String
 ```
 
 非法 letter：

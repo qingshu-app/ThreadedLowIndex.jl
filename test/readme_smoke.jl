@@ -34,6 +34,12 @@ using Oscar
     short_words = purejulia_shortgens(presentation, pure_result.classes[1])
     @test !isempty(short_words)
     @test all(word -> word_to_string(word, names) isa String, short_words)
+    formatting_word = [3, 1, 3, 1, 2, 3, -2, -1, -2, -1, -3]
+    formatting_names = ["g1", "g3", "g4"]
+    @test word_to_string(formatting_word, formatting_names) ==
+          "(g4*g1)^2*g3*g4*(g3^-1*g1^-1)^2*g4^-1"
+    @test word_to_string(formatting_word, formatting_names; compact=false) ==
+          "g4*g1*g4*g1*g3*g4*g3^-1*g1^-1*g3^-1*g1^-1*g4^-1"
 
     free = free_group(:a, :b, :c, :d, :e, :f)
     a, b, c, d, e, f = gens(free)

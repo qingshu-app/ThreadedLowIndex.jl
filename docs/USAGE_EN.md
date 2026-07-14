@@ -1232,11 +1232,41 @@ const Word = Vector{Letter}
 | `free_reduce(word)` | Cancel adjacent inverse letters |
 | `multiply_words(left, right)` | Concatenate and freely reduce |
 | `validate_word(word, ngens)` | Validate the letter range |
-| `word_to_string(word, names)` | Format a readable string |
+| `word_to_string(word, names; compact=true)` | Format a readable string, using bounded power compression by default |
 
 These functions do not mutate their input words. A letter that does not fit in
 the platform `Int`, is zero, or cannot be negated safely raises
 `ArgumentError`.
+
+### 8.3 Compact and expanded rendering
+
+```julia
+names = ["g1", "g3", "g4"]
+word = [3, 1, 3, 1, 2, 3, -2, -1, -2, -1, -3]
+word_to_string(word, names)
+# "(g4*g1)^2*g3*g4*(g3^-1*g1^-1)^2*g4^-1"
+word_to_string(word, names; compact=false)
+# "g4*g1*g4*g1*g3*g4*g3^-1*g1^-1*g3^-1*g1^-1*g4^-1"
+```
+
+The default `compact=true` compresses only consecutive, letter-for-letter
+identical integer subwords. It never uses presentation relators, commutation,
+free reduction, cyclic shifts, or conjugacy, so expansion reproduces the input
+word exactly. A compact string is never longer in UTF-8 bytes than its expanded
+form. Empty words remain `1`; repeated positive or inverse letters use `g1^3`
+or `g1^-3`; repeated multi-letter bases use `(g1*g3)^k`.
+
+For lengths at most 64, rendering uses an exact LCP-backed interval dynamic
+program with `O(n^3)` time and `O(n^2)` workspace. For longer words it scans
+left to right and considers only periods `1:16`. The latter path performs at
+most 136 candidate comparisons per scan position plus comparisons that extend
+and consume matched blocks, giving `O(n + S)` time and constant working memory
+apart from the final `S`-byte string. A repeated base longer than 16 may
+therefore remain expanded. Set `compact=false` for the exact `0.1.0`
+letter-by-letter output and its original exception behavior.
+
+This is display-only: `purejulia_shortgens` still returns exactly the same
+signed-integer words, in the same order and with the same lengths.
 
 ## 9. Coset-table and trail API
 

@@ -3,7 +3,7 @@
 A multithreaded Julia implementation of low-index subgroup enumeration for
 finitely presented groups, with optional Oscar integration.
 
-**Version: 0.1.0 · Julia 1.10+ · MIT License**
+**Version: 0.2.0 · Julia 1.10+ · MIT License**
 
 ## 1. Project purpose
 
@@ -24,6 +24,8 @@ full-rescan paths as correctness references. Its main features include:
 - required/excluded word constraints;
 - deterministic subgroup conjugacy classes, coset tables, and statistics;
 - pure-Julia Schreier generators and `purejulia_shortgens`;
+- bounded GAP-style power formatting with an exact expanded compatibility
+  mode;
 - trail/rollback, incremental propagation, controlled stopping, and
   checkpoint/resume;
 - Oscar finitely presented group input, Oscar subgroup conversion, and
@@ -146,6 +148,11 @@ subgroup_index.(result.classes)        # 11 entries, all equal to 4
 short_words = purejulia_shortgens(P, result.classes[1])
 [word_to_string(word, P.gen_names) for word in short_words]
 ```
+
+`word_to_string` now compresses identical contiguous blocks by default, for
+example `(a*b)^3`. Use `word_to_string(word, names; compact=false)` when exact
+letter-by-letter `0.1.0` display compatibility is required. The formatter does
+not change the integer words returned by `purejulia_shortgens`.
 
 ### Oscar example
 

@@ -84,5 +84,7 @@ jobs:
         run: julia --project=. -t 1 test/gap_oracle/test_gap_oracle_basic.jl
       - name: Fixed constrained GAP oracle
         run: julia --project=. -t 4 test/gap_oracle/test_gap_oracle_constraints.jl
+      - name: GAP public word-printing oracle
+        run: julia --project=. -t 1 test/gap_oracle/test_gap_word_formatting.jl
       - name: Fixed-seed randomized GAP triple oracle
         run: julia --project=. -t 1 test/gap_oracle/test_gap_oracle_randomized.jl

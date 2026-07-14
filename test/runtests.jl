@@ -36,6 +36,7 @@ end
 
 include(joinpath(PROJECT_ROOT, "scripts", "check_layering.jl"))
 include(joinpath(@__DIR__, "unit", "test_words.jl"))
+include(joinpath(@__DIR__, "unit", "test_word_formatting.jl"))
 include(joinpath(@__DIR__, "unit", "test_presentation_data.jl"))
 include(joinpath(@__DIR__, "unit", "test_coset_tables.jl"))
 include(joinpath(@__DIR__, "unit", "test_equations.jl"))

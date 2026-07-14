@@ -52,8 +52,24 @@ for class in threaded.classes
         error("a shortened generator does not fix the subgroup base coset")
 end
 
+formatting_names = ["g1", "g3", "g4"]
+formatting_word = [3, 1, 3, 1, 2, 3, -2, -1, -2, -1, -3]
+compact_text = word_to_string(formatting_word, formatting_names)
+expanded_text = word_to_string(
+    formatting_word,
+    formatting_names;
+    compact=false,
+)
+compact_text == "(g4*g1)^2*g3*g4*(g3^-1*g1^-1)^2*g4^-1" ||
+    error("default compact word formatting changed")
+expanded_text ==
+    "g4*g1*g4*g1*g3*g4*g3^-1*g1^-1*g3^-1*g1^-1*g4^-1" ||
+    error("compact=false compatibility formatting changed")
+
 println("active_project=$(Base.active_project())")
 println("package_path=$(pathof(ThreadedLowIndex))")
 println("threads=$(Threads.nthreads(:default))")
 println("classes=$(length(threaded.classes))")
 println("serial_threaded_equal=true")
+println("compact_word_formatting=true")
+println("expanded_compatibility=true")

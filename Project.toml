@@ -1,7 +1,7 @@
 name = "ThreadedLowIndex"
 uuid = "a3f69c23-f1f6-4f63-a15f-5f7c38896cb8"
 authors = ["ThreadedLowIndex.jl contributors"]
-version = "0.1.0"
+version = "0.2.0"
 
 [weakdeps]
 Oscar = "f1435218-dba5-11e9-1e4d-f1a5fab5fc13"

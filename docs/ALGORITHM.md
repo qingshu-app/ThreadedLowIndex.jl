@@ -186,6 +186,35 @@ stored in search states or worker data.
 GAP is not part of this data flow. Tests use only GAP public low-index APIs as
 an external complete-result oracle, as specified in `ORACLE_TESTING.md`.
 
+## Bounded power formatting
+
+`word_to_string` changes display only; it never changes the signed-integer
+word. For `n <= 64`, an `n^2` `UInt8` LCP table makes a proposed period
+test constant-time. The interval dynamic program has `n(n + 1)/2` states and
+tests every split and divisor period once, for `O(n^3)` time and `O(n^2)`
+workspace. At `n = 64` this means 2,080 intervals, 4,096 LCP cells, and 43,680
+split candidates. Plans contain only kind/argument metadata; an explicit stack
+writes the selected expression without recursively enumerating alternatives.
+
+For `n > 64`, the formatter scans left to right and considers periods at most
+16. A `UInt64` candidate mask compares the first letter against the 16 possible
+period offsets without changing their priority. Only a set bit triggers the
+remaining `p - 1` comparisons. Thus the worst candidate work at one position
+is still
+
+```text
+16 + (0 + 1 + ... + 15) = 136
+```
+
+letter comparisons. Extending a successful period consumes the matched input,
+so extension comparisons total at most `n`. The detection bound is therefore
+`137n`; validation, byte sizing, and output add `O(n + S)` for an `S`-byte
+result. The writer starts with one fixed 128 KiB contiguous byte buffer, grows
+it geometrically by 2x, and converts that same buffer to the final string. Its
+non-output control state is constant and amortized allocation is `O(S)`. No
+hash, recursion, backtracking, or presentation relation participates in
+compression.
+
 ## Gated correctness structure
 
 The implementation was added in separately gated pieces:

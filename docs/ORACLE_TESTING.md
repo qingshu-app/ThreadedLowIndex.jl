@@ -109,7 +109,14 @@ Run the GAP differential suite separately from core-only tests:
 julia --project test/gap_oracle/test_gap_oracle_basic.jl
 julia --project test/gap_oracle/test_gap_oracle_constraints.jl
 julia --project test/gap_oracle/test_gap_oracle_randomized.jl
+julia --project test/gap_oracle/test_gap_word_formatting.jl
 ```
+
+The word-formatting oracle runs the retained
+`test/gap_oracle/word_formatting_public.g` fixture and compares only GAP's
+public `String`/`Print` output for fixed short free-group words. It does not
+inspect GAP implementation source, and GAP remains absent from package
+runtime paths.
 
 ## Reproducibility
 

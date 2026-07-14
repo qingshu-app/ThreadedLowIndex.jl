@@ -2,7 +2,7 @@
 
 用于有限表示群低指标子群枚举的多线程 Julia 实现，并提供 Oscar 集成。
 
-**版本：0.1.0 · Julia 1.10+ · MIT License**
+**版本：0.2.0 · Julia 1.10+ · MIT License**
 
 ## 1. 项目目的
 
@@ -20,6 +20,7 @@ GAP 中常用的公开接口 `LowIndexSubgroupsFpGroup` 以单线程方式执行
 - required/excluded 词约束；
 - 确定性的子群共轭类、陪集表和统计结果；
 - 纯 Julia Schreier 生成元及 `purejulia_shortgens`；
+- 有界的 GAP 风格幂格式化，以及精确展开的兼容模式；
 - trail/rollback、增量传播、受控停止和 checkpoint/resume；
 - Oscar 有限表示群输入、Oscar 子群转换和 `shortgens`。
 
@@ -134,6 +135,11 @@ subgroup_index.(result.classes)        # 11 个 4
 short_words = purejulia_shortgens(P, result.classes[1])
 [word_to_string(word, P.gen_names) for word in short_words]
 ```
+
+`word_to_string` 现在默认压缩完全相同的连续子块，例如 `(a*b)^3`。如需与
+`0.1.0` 完全相同的逐字母显示，请使用
+`word_to_string(word, names; compact=false)`。格式化不会改变
+`purejulia_shortgens` 返回的整数词。
 
 ### Oscar 示例
 

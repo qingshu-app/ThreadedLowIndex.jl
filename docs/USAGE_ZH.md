@@ -1182,10 +1182,37 @@ const Word = Vector{Letter}
 | `free_reduce(word)` | 消去相邻逆元 |
 | `multiply_words(left, right)` | 拼接后自由约简 |
 | `validate_word(word, ngens)` | 验证字母范围 |
-| `word_to_string(word, names)` | 格式化为可读字符串 |
+| `word_to_string(word, names; compact=true)` | 格式化为可读字符串，默认使用有界幂压缩 |
 
 这些函数不修改输入词。无法装入平台 `Int`、为零或无法安全取负的字母会
 抛出 `ArgumentError`。
+
+### 8.3 紧凑与展开显示
+
+```julia
+names = ["g1", "g3", "g4"]
+word = [3, 1, 3, 1, 2, 3, -2, -1, -2, -1, -3]
+word_to_string(word, names)
+# "(g4*g1)^2*g3*g4*(g3^-1*g1^-1)^2*g4^-1"
+word_to_string(word, names; compact=false)
+# "g4*g1*g4*g1*g3*g4*g3^-1*g1^-1*g3^-1*g1^-1*g4^-1"
+```
+
+默认的 `compact=true` 只压缩逐字母完全相同的连续整数子词。它不会使用
+presentation relator、交换、自由约简、循环移位或共轭，因此展开后会逐字母
+还原输入词。紧凑字符串的 UTF-8 字节数绝不会大于展开形式。空词仍为 `1`；
+重复的正字母或逆字母写成 `g1^3` 或 `g1^-3`；多字母底词写成
+`(g1*g3)^k`。
+
+长度不超过 64 时，格式化使用基于 LCP 的精确区间动态规划，时间为
+`O(n^3)`、工作内存为 `O(n^2)`。更长的词从左到右扫描，并且只考虑周期
+`1:16`。长词路径每个扫描位置最多执行 136 次候选比较，再加上延伸并消费
+匹配块的比较，因此时间为 `O(n + S)`；除最终的 `S` 字节字符串外，工作
+内存为常数。所以底词长度大于 16 的重复块允许保持展开形式。若需要与
+`0.1.0` 完全相同的逐字母输出及原有异常行为，请设置 `compact=false`。
+
+这只是显示层变化：`purejulia_shortgens` 返回的有符号整数词、顺序和长度
+都完全不变。
 
 ## 9. 陪集表与 trail API
 

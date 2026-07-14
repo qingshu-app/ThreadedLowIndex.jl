@@ -1,7 +1,7 @@
 # API stability review
 
-This document records the public surface reviewed for the first
-correctness-oriented `0.1.x` release. Every exported name is covered by the
+This document records the public surface reviewed through the
+correctness-oriented `0.2.x` release. Every exported name is covered by the
 Stage-18 API snapshot test; removing or renaming one requires an intentional
 versioned compatibility decision.
 
@@ -27,7 +27,13 @@ backend = :trail
 incremental = true
 verify_results = true
 limits = SearchLimits()
+word_to_string(word, names; compact = true)
 ```
+
+Since `0.2.0`, readable word formatting uses deterministic power compression
+by default. `compact=false` is the compatibility path for the exact `0.1.0`
+letter-by-letter string. This display-only change does not alter `Word`,
+`purejulia_shortgens`, subgroup classes, canonical keys, or checkpoints.
 
 Partial classifications are never represented as complete: callers must
 inspect `result.status.complete` or `result.status.reason`.
@@ -51,6 +57,8 @@ runtime dependency and has no public package method.
   still be breaking, but must be deliberate and documented in `CHANGELOG.md`.
 - `TLIXCP1` has its own version policy in `CHECKPOINT_FORMAT.md`; package and
   checkpoint format versions are independent.
-- Version `0.1.0` is the first public experimental release. API stability does
-  not imply mathematical correctness; see the AI-development warning in the
-  repository README.
+- Version `0.1.0` was the first public experimental release. Version `0.2.0`
+  deliberately changes only the default readable rendering of words and keeps
+  `compact=false` as a compatibility escape. API stability does not imply
+  mathematical correctness; see the AI-development warning in the repository
+  README.

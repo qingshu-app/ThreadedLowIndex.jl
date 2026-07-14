@@ -117,6 +117,12 @@ include(joinpath(PROJECT_ROOT, "examples", "checkpoint.jl"))
             ".github/workflows/ci.yml",
             "benchmark/release_baseline.jl",
             "benchmark/BASELINE.md",
+            "benchmark/word_formatting_benchmark.jl",
+            "benchmark/word_formatting_results.tsv",
+            "benchmark/WORD_FORMATTING_REPORT.md",
+            "test/large_validation/run_word_formatting_200.jl",
+            "test/gap_oracle/test_gap_word_formatting.jl",
+            "test/gap_oracle/word_formatting_public.g",
             "examples/basic.jl",
             "examples/constraints.jl",
             "examples/checkpoint.jl",
@@ -128,7 +134,7 @@ include(joinpath(PROJECT_ROOT, "examples", "checkpoint.jl"))
         @test !isfile(joinpath(PROJECT_ROOT, "docs", "GITHUB_RELEASE.md"))
 
         project_text = read(joinpath(PROJECT_ROOT, "Project.toml"), String)
-        @test occursin("version = \"0.1.0\"", project_text)
+        @test occursin("version = \"0.2.0\"", project_text)
         @test occursin("Oscar = \"1.7\"", project_text)
         license_path = joinpath(PROJECT_ROOT, "LICENSE")
         @test isfile(license_path)
